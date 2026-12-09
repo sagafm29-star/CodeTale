@@ -22,7 +22,7 @@ async function getJSON(url) {
   return r.json()
 }
 function App() {
-  const [url,setUrl] = useState('https://github.com/sagafm29-star/Reporeel')
+  const [url,setUrl] = useState(new URLSearchParams(window.location.search).get('repo') || 'https://github.com/sagafm29-star/Reporeel')
   const [data,setData] = useState(null)
   const [loading,setLoading] = useState(false)
   const [error,setError] = useState('')
